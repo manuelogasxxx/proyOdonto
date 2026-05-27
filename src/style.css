@@ -1,0 +1,192 @@
+:root {
+  --bg-base: #0d0d0d;
+  --bg-panel: #161616;
+  --borde: #333333;
+  --acento: #00ffcc;
+  --texto: #e0e0e0;
+  --texto-dim: #888888;
+  --gap: 8px; /* El espacio entre tus "ventanas" */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--texto);
+  font-family: 'JetBrains Mono', 'Fira Code', monospace; /* Tipografía técnica */
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* El Layout de Grid */
+.workspace {
+  display: grid;
+  grid-template-columns: 250px 1fr 250px; /* Paneles laterales fijos, el centro toma el resto */
+  gap: var(--gap);
+  padding: var(--gap);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--borde);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-header {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid var(--borde);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--texto-dim);
+  letter-spacing: 1px;
+}
+
+/* Lista de modelos */
+.menu-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-items li {
+  padding: 10px 15px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.menu-items li:hover {
+  background-color: #222;
+}
+
+.menu-items li.activo {
+  background-color: #222;
+  border-left-color: var(--acento);
+  color: var(--acento);
+}
+
+/* Panel de Información */
+.info-content {
+  padding: 15px;
+}
+
+.info-content h2 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.info-content p {
+  font-size: 13px;
+  color: var(--texto-dim);
+  line-height: 1.4;
+}
+
+.stats-box {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--borde);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+/* ─── Reset y base ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a12;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+h1 {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 10;
+}
+
+canvas {
+  display: block;
+}
+
+/* ─── Panel de información ────────────────────────────────────── */
+#info-panel {
+  position: fixed;
+  width: 270px;
+  background: rgba(10, 10, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  color: #f0f0f0;
+  pointer-events: auto;
+  z-index: 100;
+
+  /* Estado inicial: oculto */
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+
+  /* Evita que aparezca antes de recibir la clase .visible */
+  visibility: hidden;
+}
+
+#info-panel.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+}
+
+#info-panel h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 8px;
+  padding-right: 20px; /* espacio para el botón de cierre */
+  line-height: 1.4;
+}
+
+#info-panel p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ─── Botón de cierre ─────────────────────────────────────────── */
+#panel-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.40);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+#panel-close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}

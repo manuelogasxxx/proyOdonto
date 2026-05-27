@@ -1,0 +1,11 @@
+Model Information:
+* title:	Neurona
+* source:	https://sketchfab.com/3d-models/neurona-26ddc115b4ab4ac4ab8b48c8fc52c66e
+* author:	LucioVelarde44 (https://sketchfab.com/lucio3)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Neurona" (https://sketchfab.com/3d-models/neurona-26ddc115b4ab4ac4ab8b48c8fc52c66e) by LucioVelarde44 (https://sketchfab.com/lucio3) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
