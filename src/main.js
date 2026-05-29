@@ -6,7 +6,7 @@ let rotacionActiva = false;
 // ─── 1. ESCENA BASE ───────────────────────────────────────────────────────────
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 4, 10);
+camera.position.set(0, 2, 5);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -30,27 +30,31 @@ scene.add(dirLight);
 const MARKER_DATA = [
     {
         id: 'nucleo',
+        num:1,
         position: new THREE.Vector3(-1.07, 0.04, 0.62),
         title: 'Nucleo',
         body: 'El elemento principal y más importante del soma es el núcleo, en el que se hayan las instrucciones genéticas que rigen la formación, crecimiento, funcionamiento y muerte de la neurona, es decir el ADN.',
-        color: '#ff6b9d',
+        color: '#944712'
     },
     {
         id: 'axon',
+        num:2,
         position: new THREE.Vector3(-0.80, -0.17, 0.18),
         title: 'Axón',
         body: 'Prolongación larga que conduce impulsos eléctricos desde el soma hacia otras neuronas o músculos. Puede medir hasta 1 metro en humanos.',
-        color: '#00e5ff',
+        color: '#7a6b85',
     },
     {
         id: 'dendrite',
+        num:3,
         position: new THREE.Vector3(-0.83, 0.40, -0.20),
         title: 'Dendritas',
         body: 'Extensiones cortas y ramificadas que reciben señales de otras neuronas y las transmiten al cuerpo celular (soma).',
-        color: '#ff6b9d',
+        color: '#7a6b85',
     },
     {
         id: 'cellSwa',
+        num:4,
         position: new THREE.Vector3(-0.50, -0.31, 0.20),
         title: 'Célula de Schwann',
         body: 'Las células de Schwann, también llamadas neurolemocitos, constituyen un tipo específico de células gliales situadas en el sistema nervioso periférico. Las células gliales son células del tejido nervioso encargadas de realizar funciones auxiliares y de soporte de las neuronas (sostén, nutrición o guía y control de las migraciones neuronales en las primeras fases del desarrollo, entre otras).',
@@ -58,13 +62,15 @@ const MARKER_DATA = [
     },
     {
         id: 'soma',
+        num:5,
         position: new THREE.Vector3(-1.12, 0.22, 0.40),
         title: 'Soma (Cuerpo Celular)',
         body: 'Núcleo de la neurona. Contiene el núcleo celular y la maquinaria metabólica que mantiene viva a la célula.',
-        color: '#a8ff78',
+        color: '#7a6b85',
     },
     {
         id: 'myelin',
+        num:6,
         position: new THREE.Vector3(-0.12, -0.27, 0.02),
         title: 'Vaina de Mielina',
         body: 'Capa aislante de lípidos producida por células de Schwann. Acelera la conducción del impulso nervioso hasta 100 m/s.',
@@ -72,10 +78,11 @@ const MARKER_DATA = [
     },
     {
         id: 'Terminal Axón',
-        position: new THREE.Vector3(1.74, -0.64, -0.63),
+        num:7,
+        position: new THREE.Vector3(1.61, -0.53, -0.66),
         title: 'Nodo de Ranvier',
         body: 'Los nódulos de Ranvier, o nodos de Ranvier, son unas pequeñas aperturas que se encuentran de manera intercalada entre las vainas de mielina que cubren los axones neuronales. Permiten el contacto entre el axón con el espacio extracelular, y con esto, hacen posible la entrada de electrolitos de sodio, de potasio, y otros elementos químicos.',
-        color: '#ffd166',
+        color: '#7a6b85',
     }
 ];
 
@@ -214,9 +221,17 @@ infoPanel.innerHTML = `
 `;
 document.body.appendChild(infoPanel);
 
-document.getElementById('panel-close').addEventListener('click', () => {
-    infoPanel.classList.remove('visible');
-    activeMarker = null;
+//resolvió el bug para cerrar el panel
+// Asignamos el evento al panel completo
+infoPanel.addEventListener('click', (e) => {
+    // Verificamos si el clic ocurrió específicamente en (o dentro de) #panel-close
+    if (e.target.closest('#panel-close')) {
+        console.log("¡Clic detectado con éxito!");
+        
+        e.stopPropagation(); // Evita que el clic pase a elementos de Three.js
+        infoPanel.classList.remove('visible');
+        activeMarker = null;
+    }
 });
 
 // ─── 7. CREAR MARCADORES EN DOM ───────────────────────────────────────────────
@@ -238,20 +253,36 @@ const domMarkers = MARKER_DATA.map((data) => {
     // Etiqueta
     const label = document.createElement('div');
     label.className = 'marker-label';
-    label.textContent = data.title;
-    label.style.color = data.color;
+    //esta parte muestra en el interactivo
+    //label.textContent = data.title;
+    label.textContent = data.num;
+    //
+    label.style.color = '#FFFFFF';
 
     overlay.appendChild(line);
     overlay.appendChild(dot);
     overlay.appendChild(label);
 
     // Click → abrir panel
-    dot.addEventListener('click', (e) => {
+    /*dot.addEventListener('click', (e) => {
         e.stopPropagation();
         activeMarker = data.id;
         document.getElementById('panel-accent').style.background = data.color;
         document.getElementById('panel-title').textContent = data.title;
         document.getElementById('panel-body').textContent = data.body;
+        infoPanel.classList.add('visible');
+    });*/
+    dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activeMarker = data.id;
+        document.getElementById('panel-accent').style.background = data.color;
+
+        // Dejamos el h2 vacío (o puedes eliminarlo del HTML)
+        document.getElementById('panel-title').textContent = '';
+
+        // Inyectamos el título y el cuerpo juntos en el párrafo usando innerHTML
+        document.getElementById('panel-body').innerHTML = `<strong>${data.title}</strong><br><br>${data.body}`;
+
         infoPanel.classList.add('visible');
     });
 
@@ -367,8 +398,8 @@ window.addEventListener('resize', () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
 });
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'Space') {
-    rotacionActiva = !rotacionActiva;
-    console.log('Rotación:', rotacionActiva ? 'activa' : 'pausada');
-  }
+    if (e.code === 'Space') {
+        rotacionActiva = !rotacionActiva;
+        console.log('Rotación:', rotacionActiva ? 'activa' : 'pausada');
+    }
 });
