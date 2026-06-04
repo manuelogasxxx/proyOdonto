@@ -190,3 +190,26 @@ canvas {
   color: #fff;
   background: rgba(255, 255, 255, 0.08);
 }
+
+
+#contenedor-3d {
+  width: 800px; /* El ancho que desees (puede ser % o vw también) */
+  height: 600px; /* El alto que desees */
+  position: relative; /* ¡Crucial para alinear los marcadores! */
+  margin: 20px auto; /* Para centrarlo en la página, opcional */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Opcional, para que veas los límites */
+  overflow: hidden; /* Evita que los marcadores se salgan del div */
+}
+
+
+.prueba{
+  position: fixed;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 10;
+}

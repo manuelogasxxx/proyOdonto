@@ -293,7 +293,8 @@ const domMarkers = MARKER_DATA.map((data) => {
 const loader = new GLTFLoader();
 let modeloNeurona;
 
-loader.load('/neurona/neurona_moderna.glb', (gltf) => {
+//en esta parte se cambia el modelo a mostrar.
+loader.load('./src/models/neurona_moderna.glb', (gltf) => {
     modeloNeurona = gltf.scene;
     const box = new THREE.Box3().setFromObject(modeloNeurona);
     const center = box.getCenter(new THREE.Vector3());

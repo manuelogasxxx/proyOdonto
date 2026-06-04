@@ -9,6 +9,6 @@
 <body>
     <title>Neurona Multipolar</title>
     <h1>Neurona Multipolar</h1>
-    <script type="module" src="src/pruebita.js"></script>
+    <script type="module" src=""></script>
 </body>
 </html>
