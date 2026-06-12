@@ -8,7 +8,7 @@ let rotacionActiva = false;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#6d6b6b");
 const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 0.2, 1);
+camera.position.set(0, 0.2, 0.5);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -28,13 +28,12 @@ scene.add(dirLight);
 
 // ─── 4. DATOS DE MARCADORES ──────────────────────────────────────────────────
 const MARKER_DATA = [
-    { id: 'nucleo', num:1, position: new THREE.Vector3(-0.02, 0.44, 0.04), title: 'Nucleo', body: 'El elemento principal y más importante del soma es el núcleo, en el que se hayan las instrucciones genéticas que rigen la formación, crecimiento, funcionamiento y muerte de la neurona, es decir el ADN.', color: '#944712' },
-    { id: 'axon', num:2, position: new THREE.Vector3(-0.80, -0.17, 0.18), title: 'Axón', body: 'Prolongación larga que conduce impulsos eléctricos desde el soma hacia otras neuronas o músculos. Puede medir hasta 1 metro en humanos.', color: '#7a6b85' },
-    { id: 'dendrite', num:3, position: new THREE.Vector3(-0.83, 0.40, -0.20), title: 'Dendritas', body: 'Extensiones cortas y ramificadas que reciben señales de otras neuronas y las transmiten al cuerpo celular (soma).', color: '#7a6b85' },
-    { id: 'cellSwa', num:4, position: new THREE.Vector3(-0.50, -0.31, 0.20), title: 'Célula de Schwann', body: 'Las células de Schwann, también llamadas neurolemocitos, constituyen un tipo específico de células gliales... ', color: '#ff6b9d' },
-    { id: 'soma', num:5, position: new THREE.Vector3(-1.12, 0.22, 0.40), title: 'Soma (Cuerpo Celular)', body: 'Núcleo de la neurona. Contiene el núcleo celular y la maquinaria metabólica que mantiene viva a la célula.', color: '#7a6b85' },
-    { id: 'myelin', num:6, position: new THREE.Vector3(-0.12, -0.27, 0.02), title: 'Vaina de Mielina', body: 'Capa aislante de lípidos producida por células de Schwann. Acelera la conducción del impulso nervioso hasta 100 m/s.', color: '#ffd166' },
-    { id: 'Terminal Axón', num:7, position: new THREE.Vector3(1.61, -0.53, -0.66), title: 'Nodo de Ranvier', body: 'Los nódulos de Ranvier... Permiten el contacto entre el axón con el espacio extracelular...', color: '#7a6b85' }
+    { id: 'Aguja', num:1, position: new THREE.Vector3(-0.07, 0.00, -0.00), title: 'Aguja', body: 'P', color: '#944712' },
+    { id: 'Pivote', num:2, position: new THREE.Vector3(-0.80, -0.17, 0.18), title: 'Pivote', body: 'P', color: '#7a6b85' },
+    { id: 'Piston', num:3, position: new THREE.Vector3(0.01, 0.00, 0.01), title: 'Pistón', body: 'P', color: '#7a6b85' },
+    { id: 'Cilindro', num:4, position: new THREE.Vector3(0.04, 0.01, 0.00), title: 'Cuerpo o Cilindro', body: 'P', color: '#ff6b9d' },
+    { id: 'Embolo', num:5, position: new THREE.Vector3(0.08, -0.00, 0.00), title: 'Émbolo', body: 'P', color: '#7a6b85' },
+    { id: 'Soporte', num:6, position: new THREE.Vector3(0.07, 0.01, 0.00), title: 'Soporte', body: 'P', color: '#ffd166' }
 ];
 
 // ─── 5. CSS OPTIMIZADO PARA TRANSFORMS ─────────────────────────────────────────

@@ -139,7 +139,6 @@ const domMarkers = MARKER_DATA.map((data) => {
     overlay.appendChild(line);
     overlay.appendChild(dot);
     overlay.appendChild(label);
-
     dot.addEventListener('click', (e) => {
         e.stopPropagation();
         activeMarker = data.id;
