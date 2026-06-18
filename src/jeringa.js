@@ -30,7 +30,7 @@ scene.add(dirLight);
 const MARKER_DATA = [
     { id: 'Aguja', num:1, position: new THREE.Vector3(-0.07, 0.00, -0.00), title: 'Aguja', body: 'P', color: '#944712' },
     { id: 'Pivote', num:2, position: new THREE.Vector3(-0.80, -0.17, 0.18), title: 'Pivote', body: 'P', color: '#7a6b85' },
-    { id: 'Piston', num:3, position: new THREE.Vector3(0.01, 0.00, 0.01), title: 'Pistón', body: 'P', color: '#7a6b85' },
+    { id: 'Piston', num:3, position: new THREE.Vector3(0.01, -0.00, 0.01), title: 'Pistón', body: 'P', color: '#7a6b85' },
     { id: 'Cilindro', num:4, position: new THREE.Vector3(0.04, 0.01, 0.00), title: 'Cuerpo o Cilindro', body: 'P', color: '#ff6b9d' },
     { id: 'Embolo', num:5, position: new THREE.Vector3(0.08, -0.00, 0.00), title: 'Émbolo', body: 'P', color: '#7a6b85' },
     { id: 'Soporte', num:6, position: new THREE.Vector3(0.07, 0.01, 0.00), title: 'Soporte', body: 'P', color: '#ffd166' }
