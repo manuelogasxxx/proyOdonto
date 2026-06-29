@@ -1,6 +1,8 @@
 #los archivos de node
 /node_modules
 /src/models
+/css
+/js
 # Logs
 logs
 *.log
