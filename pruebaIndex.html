@@ -8,6 +8,16 @@
     <title>Bootstrap 5</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+    /* Estilo opcional para que los botones sean perfectamente redondos */
+    .btn-floating {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>  
 </head>
 
 <body>
@@ -41,12 +51,12 @@
                             Moleculas
                         </a>
 
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
                             <li><a class="dropdown-item" href="agua.html">Agua</a></li>
-                            <li><a class="dropdown-item" href="#">Adrenalina-Noradrenalina</a></li>
-                            <li><a class="dropdown-item" href="glucosa.html ">Glucosa</a></li>
-                            <li><a class="dropdown-item" href="#">Morfina</a></li>
-                            <li><a class="dropdown-item" href="#">Serotonina</a></li>
+                            <li><a class="dropdown-item" href="adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
+                            <li><a class="dropdown-item" href="glucosa.html">Glucosa</a></li>
+                            <li><a class="dropdown-item" href="morfina.html">Morfina</a></li>
+                            <li><a class="dropdown-item" href="serotonina.html">Serotonina</a></li>
                         </ul>
                     </li>
                     <!-- Menu de Neuroanatomía -->
@@ -55,7 +65,6 @@
                             data-bs-toggle="dropdown" aria-expanded="false">
                             Neuro Anatomía
                         </a>
-
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="#">Cerebro</a></li>
                             <li><a class="dropdown-item" href="#">Tracto Corticospinal</a></li>
@@ -64,7 +73,6 @@
                             <li><a class="dropdown-item" href="#">Inicio de Alzhimer</a></li>
                         </ul>
                     </li>
-
                     <!-- Menu de Fisiología -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
@@ -75,44 +83,85 @@
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li><a class="dropdown-item" href="#">Nefrón</a></li>
                             <li><a class="dropdown-item" href="#">Purkinje</a></li>
-                            <li><h2 class="dropdown-header">Celulas</h2></li>
+                            <li>
+                                <h2 class="dropdown-header">Celulas</h2>
+                            </li>
                             <li><a class="dropdown-item" href="#">Humana</a></li>
                             <li><a class="dropdown-item" href="#">Procariota</a></li>
                             <li><a class="dropdown-item" href="#">Membrana Celular</a></li>
                             <li><a class="dropdown-item" href="#">Aminoácido</a></li>
-                            <li><h2 class="dropdown-header">Neuronas</h2></li>
+                            <li>
+                                <h2 class="dropdown-header">Neuronas</h2>
+                            </li>
                             <li><a class="dropdown-item" href="#">Nuerona Moderna</a></li>
                         </ul>
                     </li>
 
                     <!-- Menu de Material Médico -->
-                     <li class="nav-item dropdown">
+                    <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             Material Médico
                         </a>
 
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="#">Jeringa   </a></li>
+                            <li><a class="dropdown-item" href="jeringa.html">Jeringa</a></li>
                         </ul>
                     </li>
-                    
-
                 </ul>
-
             </div>
-
         </div>
     </nav>
     <!-- Lo que se mostrará en el index-->
     <div>
         <h3>Laboratorio Multidisciplinario</h3>
         <div>
-           <p> Bienvenido al Laboratorio Multidisciplinario </p> 
-           <p> Elije una opción del menú superior para acceder al modelo 3D Deseado </p>
-           <img src="src/img/logo.jpeg"  width="500" height="400">
+            <p> Bienvenido al Laboratorio Multidisciplinario </p>
+            <p> Elije una opción del menú superior para acceder al modelo 3D Deseado </p>
+            <img src="src/img/logo.jpeg" width="500" height="400">
         </div>
     </div>
+
+    <footer class="bg-dark text-center text-white mt-auto">
+
+        <div class="container p-4 pb-0">
+
+            <section class="mb-4">
+
+                <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#!" role="button"
+                    aria-label="Facebook">
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+                <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#!" role="button"
+                    aria-label="Twitter">
+                    <i class="bi bi-twitter-x"></i>
+                </a>
+
+                <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#!" role="button"
+                    aria-label="Instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#!" role="button"
+                    aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+
+                <a class="btn btn-outline-light btn-floating m-1 rounded-circle" href="#!" role="button"
+                    aria-label="WhatsApp">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+            </section>
+
+        </div>
+
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+            © 2026 Copyright:
+            <a class="text-white text-decoration-none fw-bold" href="#">Proy-Estomatología</a>
+        </div>
+
+    </footer>
 
     <script src="js/bootstrap.bundle.min.js"></script>
 
