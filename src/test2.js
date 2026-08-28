@@ -61,7 +61,7 @@ const MARKER_DATA = [
     { 
         id: 'asta_dorsal', 
         num: 4, 
-        position: new THREE.Vector3(0.10, -1.08, -0.71), 
+        position: new THREE.Vector3(0.12, -1.02, -0.69), 
         title: 'Asta Dorsal', 
         body: 'Asta dorsal', 
         color: '#5d6e0c' 
