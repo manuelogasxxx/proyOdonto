@@ -1,6 +1,10 @@
 //Para la célula procariota
-// este código tiene la página con una pantalla de carga 
+// este código tiene la página con una pantalla de carga
 //(modificarle para las demás)
+//
+// CAMBIO: toda la escena (canvas, marcadores, panel, pantalla de carga)
+// ahora vive dentro de #scene-container en vez de document.body/window,
+// para que no se monte encima del navbar.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -8,17 +12,29 @@ import { text } from './CSS/textStyle';
 
 let rotacionActiva = false;
 
+// ─── 0. CONTENEDOR ────────────────────────────────────────────────────────────
+// Todo lo que antes iba a document.body ahora va aquí.
+const container = document.getElementById('scene-container');
+if (!container) {
+    throw new Error('Falta <div id="scene-container"></div> en el HTML');
+}
+
 // ─── 1. ESCENA BASE ───────────────────────────────────────────────────────────
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#6d6b6b");
-const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(30, 10, 20);
+const camera = new THREE.PerspectiveCamera(
+    40,
+    container.clientWidth / container.clientHeight, // antes: window.innerWidth/innerHeight
+    0.1,
+    1000
+);
+camera.position.set(15, 10, 20);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize(container.clientWidth, container.clientHeight); // antes: window.innerWidth/innerHeight
 // OPTIMIZACIÓN: Limitamos el pixel ratio a un máximo de 2 para no ahogar la GPU
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-document.body.appendChild(renderer.domElement);
+container.appendChild(renderer.domElement); // antes: document.body.appendChild
 
 // ─── 2. CONTROLES ────────────────────────────────────────────────────────────
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -41,7 +57,6 @@ const MARKER_DATA = [
     { id: 'Pared Celular', num:7, position: new THREE.Vector3(3.17, 2.60, 7.08), title: 'Pared Celular', body: 'Estructura rígida e inerte que provee andamiajey la protección a la célula', color: '#b17c0c' },
 	{ id: 'Membrana Celular', num:8, position: new THREE.Vector3(3.27, 2.25, 6.70), title: 'Membrana Celular', body: 'Se define como la membrana que sirve como puerta y como barrera para la entrada y salida de sustancias de la célula', color: '#146257' }
 ];
-//el 5,8,3 está mal posicionado ¿donde está el nucleiode?
 
 // ─── 5. CSS OPTIMIZADO PARA TRANSFORMS Y PANTALLA DE CARGA ───────────────────
 const style = document.createElement('style');
@@ -49,9 +64,15 @@ style.textContent = text;
 document.head.appendChild(style);
 
 // ─── 6. DOM PARA MARCADORES Y PANTALLA DE CARGA ───────────────────────────────
+// IMPORTANTE: se cuelgan de "container" (no de document.body) para quedar
+// recortados dentro de él. Además, en tu CSS (textStyle.js) las reglas
+// #markers-overlay, #info-panel, #loading-screen, .marker, .marker-line,
+// .marker-label deben usar "position: absolute" (relativas a #scene-container,
+// que debe tener "position: relative") en vez de "position: fixed"
+// (que las ancla a toda la ventana).
 const overlay = document.createElement('div');
 overlay.id = 'markers-overlay';
-document.body.appendChild(overlay);
+container.appendChild(overlay); // antes: document.body.appendChild
 
 const infoPanel = document.createElement('div');
 infoPanel.id = 'info-panel';
@@ -61,7 +82,7 @@ infoPanel.innerHTML = `
   <h2 id="panel-title"></h2>
   <p id="panel-body"></p>
 `;
-document.body.appendChild(infoPanel);
+container.appendChild(infoPanel); // antes: document.body.appendChild
 
 const loadingScreen = document.createElement('div');
 loadingScreen.id = 'loading-screen';
@@ -69,7 +90,7 @@ loadingScreen.innerHTML = `
   <div class="spinner"></div>
   <div id="loading-text" style="font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: rgba(255,255,255,0.8);">Cargando modelo... 0%</div>
 `;
-document.body.appendChild(loadingScreen);
+container.appendChild(loadingScreen); // antes: document.body.appendChild
 
 let activeMarker = null;
 
@@ -120,8 +141,8 @@ const loader = new GLTFLoader();
 let modeloNeurona;
 
 loader.load(
-    './src/models/celula_procariota.glb', 
-    
+    './src/models/celula_procariota.glb',
+
     // Función onLoad (Éxito)
     (gltf) => {
         modeloNeurona = gltf.scene;
@@ -134,13 +155,13 @@ loader.load(
         // Ocultamos la pantalla de carga suavemente
         const screen = document.getElementById('loading-screen');
         screen.classList.add('hidden');
-        
+
         // La eliminamos del DOM por completo después de la transición
         setTimeout(() => {
             if(screen.parentNode) screen.parentNode.removeChild(screen);
         }, 500);
-    }, 
-    
+    },
+
     // Función onProgress (Progreso)
     (xhr) => {
         const loadingText = document.getElementById('loading-text');
@@ -151,8 +172,8 @@ loader.load(
             const megabytes = (xhr.loaded / 1024 / 1024).toFixed(2);
             loadingText.textContent = `Cargando modelo... ${megabytes} MB`;
         }
-    }, 
-    
+    },
+
     // Función onError (Fallo)
     (err) => {
         console.error('Error cargando el modelo:', err);
@@ -161,15 +182,16 @@ loader.load(
     }
 );
 
-// ─── 9. HELPER: PROYECTAR PUNTO 3D → 2D PANTALLA ─────────────────────────────
+// ─── 9. HELPER: PROYECTAR PUNTO 3D → 2D DENTRO DEL CONTENEDOR ────────────────
 const _vec = new THREE.Vector3();
 
 function toScreenPosition(worldPos) {
     _vec.copy(worldPos);
     _vec.project(camera);
     return {
-        x: (_vec.x * 0.5 + 0.5) * window.innerWidth,
-        y: (-_vec.y * 0.5 + 0.5) * window.innerHeight,
+        // antes: window.innerWidth / window.innerHeight
+        x: (_vec.x * 0.5 + 0.5) * container.clientWidth,
+        y: (-_vec.y * 0.5 + 0.5) * container.clientHeight,
         visible: _vec.z < 1,
     };
 }
@@ -211,7 +233,7 @@ function animate() {
 
         // OPTIMIZACIÓN: Traducimos posiciones usando translate3d (Cómputo en GPU)
         dot.style.transform = `translate3d(${screen.x}px, ${screen.y}px, 0) translate(-50%, -50%)`;
-        
+
         // Etiqueta a la derecha del punto
         label.style.transform = `translate3d(${screen.x + 12}px, ${screen.y}px, 0) translateY(-50%)`;
 
@@ -231,38 +253,49 @@ function animate() {
 }
 
 animate();
-//la parte para hacer las pruebas
-// OPTIMIZACIÓN: Declaramos el Raycaster y Mouse fuera del evento para reutilizarlos siempre
+
 // ─── EVENTO PARA PRUEBAS (CORREGIDO) ──────────────────────────────────────────
+// OPTIMIZACIÓN: Declaramos el Raycaster y Mouse fuera del evento para reutilizarlos siempre
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 
 renderer.domElement.addEventListener('click', (e) => {
     if (!modeloNeurona) return;
-    
-    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    
+
+    // Coordenadas relativas al canvas (no a la ventana), para que el click
+    // sea correcto sin importar dónde esté colocado #scene-container.
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
     raycaster.setFromCamera(mouse, camera);
     const hits = raycaster.intersectObject(modeloNeurona, true);
-    
+
     if (hits[0]) {
         // 1. Clonamos el punto del impacto (que está en coordenadas del mundo)
         const puntoMundo = hits[0].point.clone();
-        
+
         // 2. Lo transformamos al espacio LOCAL de la neurona
         modeloNeurona.worldToLocal(puntoMundo);
-        
+
         // 3. Imprimimos el punto local corregido
         console.log(`new THREE.Vector3(${puntoMundo.x.toFixed(2)}, ${puntoMundo.y.toFixed(2)}, ${puntoMundo.z.toFixed(2)})`);
     }
 });
+
 // ─── 11. RESPONSIVE ──────────────────────────────────────────────────────────
-window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
+// ResizeObserver en vez de "window.resize": reacciona al tamaño real del
+// contenedor (por ejemplo si el navbar cambia de alto al colapsar en móvil,
+// o si el layout cambia sin que cambie el tamaño de la ventana).
+const resizeObserver = new ResizeObserver(() => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    if (w === 0 || h === 0) return;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(w, h);
 });
+resizeObserver.observe(container);
 
 window.addEventListener('keydown', (e) => {
     if (e.code === 'Space') {

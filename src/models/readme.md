@@ -1,5 +1,6 @@
-# Modelos 3D
+# 3D Models
 Contiene los modelos que ejecutan los archivos de JavaScript.
+Contains the models that the Js files takes to execute
 
 ### Requerimientos
 Los archivos necesitan tener la extensión *.glb*. Puedes convertir los archivos a esta extensión usando *Blender*.
