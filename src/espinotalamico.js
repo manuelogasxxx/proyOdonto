@@ -35,7 +35,7 @@ const MARKER_DATA = [
     { 
         id: 'medula_espinal', 
         num: 1, 
-        position: new THREE.Vector3(0.22, 0.58, -0.14), 
+        position: new THREE.Vector3(0.11, -1.22, 1), 
         title: 'Módulo Espinal', 
         body: 'Médula espinal', 
         color: '#96650b' 
@@ -152,7 +152,7 @@ const loader = new GLTFLoader();
 let modeloNeurona;
 
 loader.load(
-    './src/models/multipolar_neuron.glb', 
+    './src/models/spinothalamic_tract.glb', 
     
     // Función onLoad (Éxito)
     (gltf) => {
