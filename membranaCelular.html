@@ -12,87 +12,8 @@
 
 <body>
     <!-- ─── NAVBAR (fuera y por encima del contenedor 3D) ─────────────────── -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Modelos 3D</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">
-                            Home
-                            <span class="visually-hidden">(current)</span>
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Moléculas
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
-                            <li><a class="dropdown-item" href="agua.html">Agua</a></li>
-                            <li><a class="dropdown-item" href="adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
-                            <li><a class="dropdown-item" href="glucosa.html">Glucosa</a></li>
-                            <li><a class="dropdown-item" href="morfina.html">Morfina</a></li>
-                            <li><a class="dropdown-item" href="serotonina.html">Serotonina</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Neuro Anatomía
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown2">
-                            <li><a class="dropdown-item" href="#">Cerebro</a></li>
-                            <li><a class="dropdown-item" href="#">Tracto Corticospinal</a></li>
-                            <li><a class="dropdown-item" href="#">Tracto Espinotalámico</a></li>
-                            <li><a class="dropdown-item" href="#">Columna Dorsal</a></li>
-                            <li><a class="dropdown-item" href="#">Inicio de Alzhimer</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Fisiología
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown3">
-                            <li><a class="dropdown-item" href="#">Nefrón</a></li>
-                            <li><a class="dropdown-item" href="#">Purkinje</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><h6 class="dropdown-header">Células</h6></li>
-                            <li><a class="dropdown-item" href="#">Humana</a></li>
-                            <li><a class="dropdown-item" href="#">Procariota</a></li>
-                            <li><a class="dropdown-item" href="#">Membrana Celular</a></li>
-                            <li><a class="dropdown-item" href="#">Aminoácido</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><h6 class="dropdown-header">Neuronas</h6></li>
-                            <li><a class="dropdown-item" href="#">Neurona Moderna</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown4" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Material Médico
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown4">
-                            <li><a class="dropdown-item" href="#">Jeringa</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-
+    <site-nav></site-nav>
+    <script src="src/core/nav.js"></script>
     <!--
       Contenedor del modelo 3D. El script (membranaCelular.js) inyecta aquí
       dentro el canvas, los marcadores, el panel de info y la pantalla de
