@@ -44,7 +44,7 @@ class SiteNav extends HTMLElement {
                             <li><a class="dropdown-item" href="#">Tracto Corticospinal</a></li>
                             <li><a class="dropdown-item" href="#">Tracto Espinotalámico</a></li>
                             <li><a class="dropdown-item" href="#">Columna Dorsal</a></li>
-                            <li><a class="dropdown-item" href="#">Inicio de Alzhimer</a></li>
+                            <li><a class="dropdown-item" href="alzheimer.html">Inicio de Alzhimer</a></li>
                         </ul>
                     </li>
 
@@ -55,13 +55,13 @@ class SiteNav extends HTMLElement {
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown3">
                             <li><a class="dropdown-item" href="#">Nefrón</a></li>
-                            <li><a class="dropdown-item" href="#">Purkinje</a></li>
+                            <li><a class="dropdown-item" href="purkinje.html">Purkinje</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><h6 class="dropdown-header">Células</h6></li>
-                            <li><a class="dropdown-item" href="#">Humana</a></li>
+                            <li><a class="dropdown-item" href="celulaHumana.html">Humana</a></li>
                             <li><a class="dropdown-item" href="procariota.html">Procariota</a></li>
                             <li><a class="dropdown-item" href="membranaCelular.html">Membrana Celular</a></li>
-                            <li><a class="dropdown-item" href="#">Aminoácido</a></li>
+                            <li><a class="dropdown-item" href="aminoacido.html">Aminoácido</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><h6 class="dropdown-header">Neuronas</h6></li>
                             <li><a class="dropdown-item" href="neuronaModerna.html">Neurona Moderna</a></li>
