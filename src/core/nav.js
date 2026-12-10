@@ -26,11 +26,11 @@ class SiteNav extends HTMLElement {
                             Moléculas
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
-                            <li><a class="dropdown-item" href="agua.html">Agua</a></li>
-                            <li><a class="dropdown-item" href="adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
-                            <li><a class="dropdown-item" href="glucosa.html">Glucosa</a></li>
-                            <li><a class="dropdown-item" href="morfina.html">Morfina</a></li>
-                            <li><a class="dropdown-item" href="serotonina.html">Serotonina</a></li>
+                            <li><a class="dropdown-item" href="pages/moleculas/agua.html">Agua</a></li>
+                            <li><a class="dropdown-item" href="pages/moleculas/adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
+                            <li><a class="dropdown-item" href="pages/moleculas/glucosa.html">Glucosa</a></li>
+                            <li><a class="dropdown-item" href="pages/moleculas/morfina.html">Morfina</a></li>
+                            <li><a class="dropdown-item" href="pages/moleculas/serotonina.html">Serotonina</a></li>
                         </ul>
                     </li>
 

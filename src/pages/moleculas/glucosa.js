@@ -4,7 +4,7 @@ const MARKER_DATA = [];
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: './src/models/glucose_molecule.glb',
+    modelUrl: '/models/glucose_molecule.glb',
     markers: MARKER_DATA,
     cameraPosition: [15, 10, 15]
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos

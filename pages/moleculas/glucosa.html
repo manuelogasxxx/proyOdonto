@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap, necesario para el navbar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../src/CSS/style.css">
+    <title>Membrana Celular</title>
+</head>
+
+<body>
+    <!-- ─── NAVBAR (fuera y por encima del contenedor 3D) ─────────────────── -->
+    <site-nav></site-nav>
+    <script src="../../src/core/nav.js"></script>
+
+
+    <!--
+      Contenedor del modelo 3D. El script (membranaCelular.js) inyecta aquí
+      dentro el canvas, los marcadores, el panel de info y la pantalla de
+      carga — por eso NO hay que declarar #info-panel a mano aquí, ya que
+      el JS lo crea dinámicamente con ese mismo id (declararlo dos veces
+      generaría un id duplicado).
+    -->
+    <div id="scene-container">
+        <h1>Glucosa</h1>      
+    </div>
+
+    <script type="module" src="../../src/pages/moleculas/glucosa.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
