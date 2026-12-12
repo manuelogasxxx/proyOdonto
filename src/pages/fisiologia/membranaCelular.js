@@ -14,7 +14,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: './src/models/membrana_celular.glb',
+    modelUrl: '/models/membrana_celular.glb',
     markers: MARKER_DATA,
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
 }).init();

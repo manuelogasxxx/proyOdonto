@@ -26,11 +26,11 @@ class SiteNav extends HTMLElement {
                             Moléculas
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
-                            <li><a class="dropdown-item" href="pages/moleculas/agua.html">Agua</a></li>
-                            <li><a class="dropdown-item" href="pages/moleculas/adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
-                            <li><a class="dropdown-item" href="pages/moleculas/glucosa.html">Glucosa</a></li>
-                            <li><a class="dropdown-item" href="pages/moleculas/morfina.html">Morfina</a></li>
-                            <li><a class="dropdown-item" href="pages/moleculas/serotonina.html">Serotonina</a></li>
+                            <li><a class="dropdown-item" href="/pages/moleculas/agua.html">Agua</a></li>
+                            <li><a class="dropdown-item" href="/pages/moleculas/adreNoradrenalina.html">Adrenalina-Noradrenalina</a></li>
+                            <li><a class="dropdown-item" href="/pages/moleculas/glucosa.html">Glucosa</a></li>
+                            <li><a class="dropdown-item" href="/pages/moleculas/morfina.html">Morfina</a></li>
+                            <li><a class="dropdown-item" href="/pages/moleculas/serotonina.html">Serotonina</a></li>
                         </ul>
                     </li>
 
@@ -58,13 +58,13 @@ class SiteNav extends HTMLElement {
                             <li><a class="dropdown-item" href="purkinje.html">Purkinje</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><h6 class="dropdown-header">Células</h6></li>
-                            <li><a class="dropdown-item" href="celulaHumana.html">Humana</a></li>
-                            <li><a class="dropdown-item" href="procariota.html">Procariota</a></li>
-                            <li><a class="dropdown-item" href="membranaCelular.html">Membrana Celular</a></li>
-                            <li><a class="dropdown-item" href="aminoacido.html">Aminoácido</a></li>
+                            <li><a class="dropdown-item" href="pages/fisiologia/celulaHumana.html">Humana</a></li>
+                            <li><a class="dropdown-item" href="pages/fisiologia/procariota.html">Procariota</a></li>
+                            <li><a class="dropdown-item" href="pages/fisiologia/membranaCelular.html">Membrana Celular</a></li>
+                            <li><a class="dropdown-item" href="pages/fisiologia/aminoacido.html">Aminoácido</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><h6 class="dropdown-header">Neuronas</h6></li>
-                            <li><a class="dropdown-item" href="neuronaModerna.html">Neurona Moderna</a></li>
+                            <li><a class="dropdown-item" href="pages/fisiologia/neuronaModerna.html">Neurona Moderna</a></li>
                         </ul>
                     </li>
 
@@ -74,7 +74,7 @@ class SiteNav extends HTMLElement {
                             Material Médico
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown4">
-                            <li><a class="dropdown-item" href="#">Jeringa</a></li>
+                            <li><a class="dropdown-item" href="pages/materialMedico/jeringa.html">Jeringa</a></li>
                         </ul>
                     </li>
                 </ul>

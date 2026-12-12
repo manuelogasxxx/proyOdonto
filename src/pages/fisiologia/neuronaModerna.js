@@ -17,7 +17,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: './src/models/neurona_moderna.glb',
+    modelUrl: '/models/neurona_moderna.glb',
     markers: MARKER_DATA,
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
 }).init();

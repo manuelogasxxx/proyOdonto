@@ -14,7 +14,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: './src/models/celula_procariota.glb',
+    modelUrl: '/models/celula_procariota.glb',
     markers: MARKER_DATA,
     cameraPosition: [15, 10, 20]
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
