@@ -1,10 +1,13 @@
 import { Modelo3DViewer } from '../../core/Modelo3DViewer.js';
 
+// agua.js está en src/pages/moleculas/, models/ está en la raíz
+const MODEL_URL = new URL('../../../models/h2o_molecule.glb', import.meta.url).href;
+
 const MARKER_DATA = [];
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: '/models/h2o_molecule.glb',
+    modelUrl: MODEL_URL,
     markers: MARKER_DATA,
-    // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
+    cameraPosition: [15, 10, 15],
 }).init();
