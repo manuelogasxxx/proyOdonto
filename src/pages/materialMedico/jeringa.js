@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Modelo3DViewer } from '../../core/Modelo3DViewer.js';
+const MODEL_URL = new URL('../../../public/models/medical_syringe.glb', import.meta.url).href;
 
 const MARKER_DATA = [
     { id: 'Aguja', num:1, position: new THREE.Vector3(-0.07, 0.00, -0.00), title: 'Aguja', body: 'P', color: '#944712' },
@@ -12,7 +13,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: './src/models/medical_syringe.glb',
+    modelUrl: MODEL_URL,
     markers: MARKER_DATA,
     cameraPosition: [0, 0.2, 0.5]
     //debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Modelo3DViewer } from '../../core/Modelo3DViewer.js';
+const MODEL_URL = new URL('../../../public/models/celula_procariota.glb', import.meta.url).href;
 
 const MARKER_DATA = [
     { id: 'Flagelo', num:1, position: new THREE.Vector3(12.90, -4.71, 12.24), title: 'Flajelo', body: 'Organismos moviles parecidos a pelos que que se proyectan desde la superficie de de diversas celulas eucariotas. Escencialmente tienen la misma estructura de los cilios pero se encuentran en menor número.', color: '#7f99b1' },
@@ -14,7 +15,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: '/models/celula_procariota.glb',
+    modelUrl: MODEL_URL,
     markers: MARKER_DATA,
     cameraPosition: [15, 10, 20]
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos

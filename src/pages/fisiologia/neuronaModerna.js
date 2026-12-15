@@ -4,6 +4,7 @@
 // cámara, marcadores, panel, carga, resize...) vive en Modelo3DViewer.js.
 import * as THREE from 'three';
 import { Modelo3DViewer } from '../../core/Modelo3DViewer.js';
+const MODEL_URL = new URL('../../../public/models/neurona_moderna.glb', import.meta.url).href;
 
 const MARKER_DATA = [
     { id: 'nucleo', num:1, position: new THREE.Vector3(-1.02, 0.04, 1.63), title: 'Nucleo', body: 'El elemento principal y más importante del soma es el núcleo, en el que se hayan las instrucciones genéticas que rigen la formación, crecimiento, funcionamiento y muerte de la neurona, es decir el ADN.', color: '#944712' },
@@ -17,7 +18,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: '/models/neurona_moderna.glb',
+    modelUrl: MODEL_URL,
     markers: MARKER_DATA,
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
 }).init();

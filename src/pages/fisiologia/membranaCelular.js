@@ -4,6 +4,7 @@
 // cámara, marcadores, panel, carga, resize...) vive en Modelo3DViewer.js.
 import * as THREE from 'three';
 import { Modelo3DViewer } from '../../core/Modelo3DViewer.js';
+const MODEL_URL = new URL('../../../public/models/membrana_celular.glb', import.meta.url).href;
 
 const MARKER_DATA = [
     { id: 'Fosfolípidos', num: 1, position: new THREE.Vector3(0.27, 0.10, 0.08), title: 'Fosfolípidos', body: 'lípidos que contiene fosfato, son los constituyentes primarios de la bicapa lipídica de una membrana celular. Los fosfolípidos incluyen fosfoglicéridos y esfingomielina', color: '#96650b' },
@@ -14,7 +15,7 @@ const MARKER_DATA = [
 
 new Modelo3DViewer({
     containerId: 'scene-container',
-    modelUrl: '/models/membrana_celular.glb',
+    modelUrl: MODEL_URL,
     markers: MARKER_DATA,
     // debugRaycaster: true, // <- descomenta temporalmente para ubicar marcadores nuevos
 }).init();
